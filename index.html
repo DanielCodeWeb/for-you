@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>У нас годовщина 💚</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green-deep:#1f3d2b;
+    --green-dark:#2f5d3f;
+    --green:#4a8a5c;
+    --green-soft:#7cb98a;
+    --cream:#f4f1e4;
+    --sun:#f6e7b8;
+    --ink:#2a3a2c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{min-height:100%;}
+  body{
+    font-family:'Manrope',-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,#cfe3d6 0%,#e8e3cf 38%,#f4f1e4 70%);
+    overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  /* ——— фон: солнце, туман, деревья ——— */
+  .scene{position:fixed;inset:0;overflow:hidden;z-index:0;}
+  .sun{
+    position:absolute;top:9%;left:50%;
+    width:160px;height:160px;margin-left:-80px;border-radius:50%;
+    background:radial-gradient(circle,#fff7dd 0%,#f6e7b8 45%,rgba(246,231,184,0) 72%);
+    filter:blur(2px);
+    animation:sunpulse 7s ease-in-out infinite;
+  }
+  @keyframes sunpulse{0%,100%{transform:scale(1);opacity:.9;}50%{transform:scale(1.08);opacity:1;}}
+  .mist{
+    position:absolute;left:-10%;right:-10%;bottom:24%;height:160px;
+    background:radial-gradient(ellipse at center,rgba(255,255,255,.7),rgba(255,255,255,0) 70%);
+    filter:blur(8px);
+  }
+  .trees{position:absolute;left:0;right:0;bottom:0;width:100%;height:46vh;min-height:280px;display:block;}
+  .trees.back{opacity:.45;height:52vh;}
+
+  /* ——— падающие листья ——— */
+  .leaf{
+    position:fixed;top:-40px;z-index:1;pointer-events:none;
+    font-size:22px;will-change:transform;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0deg);opacity:0;}
+    8%{opacity:.95;}
+    100%{transform:translateY(112vh) rotate(560deg);opacity:.2;}
+  }
+
+  /* ——— карточка ——— */
+  .wrap{
+    position:relative;z-index:5;
+    min-height:100vh;min-height:100dvh;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px 18px;
+  }
+  .card{
+    width:100%;max-width:480px;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(124,185,138,.5);
+    border-radius:28px;
+    padding:38px 30px 34px;
+    text-align:center;
+    box-shadow:0 24px 60px -22px rgba(31,61,43,.55), 0 2px 0 rgba(255,255,255,.6) inset;
+    animation:rise .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97);}to{opacity:1;transform:none;}}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--green-dark);
+    background:rgba(124,185,138,.22);
+    padding:7px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  h1{
+    font-family:'Caveat',cursive;
+    font-size:clamp(34px,8.5vw,46px);
+    line-height:1.05;color:var(--green-deep);
+    font-weight:700;margin-bottom:14px;
+  }
+  .lead{font-size:16px;line-height:1.62;color:#3c4c3e;margin-bottom:10px;}
+  .lead .hl{color:var(--green-dark);font-weight:700;}
+  .hint{
+    font-family:'Caveat',cursive;font-size:23px;color:var(--green);
+    margin:14px 0 4px;
+  }
+  .q{
+    font-size:17px;font-weight:700;color:var(--green-deep);
+    margin:18px 0 22px;
+  }
+
+  /* ——— кнопки ——— */
+  .btns{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;}
+  .btn{
+    font-family:'Manrope',sans-serif;font-size:16px;font-weight:700;
+    border:none;border-radius:16px;padding:15px 26px;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-yes{
+    color:#fff;
+    background:linear-gradient(180deg,var(--green-soft),var(--green));
+    box-shadow:0 12px 22px -8px rgba(74,138,92,.85);
+  }
+  .btn-yes:hover{transform:translateY(-2px) scale(1.04);}
+  .btn-yes:active{transform:scale(.97);}
+  .btn-no{
+    color:var(--green-dark);
+    background:rgba(255,255,255,.9);
+    border:1.5px solid rgba(124,185,138,.7);
+  }
+  .btn-think{
+    color:#7a5b1e;
+    background:rgba(246,231,184,.6);
+    border:1.5px solid rgba(214,189,118,.85);
+  }
+  .btn-think:active{transform:scale(.97);}
+
+  /* ——— собачка-уговорщик ——— */
+  .dog-zone{
+    margin-top:20px;
+    display:flex;flex-direction:column;align-items:center;
+  }
+  .dog-bubble{
+    position:relative;
+    background:#fff;border:1.5px solid rgba(124,185,138,.65);
+    color:var(--green-dark);font-weight:600;font-size:14px;line-height:1.35;
+    padding:10px 15px;border-radius:16px;
+    box-shadow:0 10px 20px -12px rgba(31,61,43,.6);
+    max-width:260px;margin-bottom:13px;
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .dog-bubble::after{
+    content:"";position:absolute;bottom:-9px;left:50%;margin-left:-8px;
+    width:0;height:0;
+    border-left:8px solid transparent;border-right:8px solid transparent;
+    border-top:9px solid #fff;
+  }
+  .dog-bubble.pulse{transform:scale(1.06);}
+  .dog{
+    width:78px;height:78px;border-radius:50%;object-fit:cover;
+    border:3px solid #fff;
+    box-shadow:0 12px 24px -10px rgba(31,61,43,.65);
+  }
+  .dog.beg{animation:wiggle .5s ease;}
+  .dog.happy{animation:hop .65s ease;}
+  @keyframes wiggle{0%,100%{transform:rotate(0);}20%{transform:rotate(-10deg);}
+    50%{transform:rotate(10deg);}80%{transform:rotate(-6deg);}}
+  @keyframes hop{0%,100%{transform:translateY(0) scale(1);}
+    40%{transform:translateY(-16px) scale(1.07);}}
+
+  /* кнопку «Нет» съедает собачка */
+  .btn-no.eaten{animation:eaten .65s ease forwards;pointer-events:none;}
+  @keyframes eaten{
+    0%{transform:scale(1) rotate(0);opacity:1;}
+    32%{transform:scale(1.18) rotate(-9deg);}
+    100%{transform:scale(0) rotate(45deg);opacity:0;}
+  }
+
+  /* мобильные / узкие экраны */
+  @media (max-width:560px){
+    .wrap{padding:14px 11px;}
+    .card{padding:24px 19px 22px;border-radius:22px;}
+    .badge{margin-bottom:10px;font-size:11.5px;padding:6px 11px;}
+    h1{font-size:31px;margin-bottom:9px;}
+    .lead{font-size:14.5px;line-height:1.5;margin-bottom:7px;}
+    .hint{font-size:19px;margin:9px 0 2px;}
+    .q{font-size:15.5px;margin:12px 0 13px;}
+    .btns{flex-direction:column;gap:9px;}
+    .btn{width:100%;padding:14px 18px;font-size:15.5px;}
+    .dog-zone{margin-top:13px;}
+    .dog-bubble{font-size:13px;line-height:1.3;padding:9px 13px;margin-bottom:9px;max-width:230px;}
+    .dog{width:60px;height:60px;}
+    .footnote{display:none;}
+    .plan{gap:10px;}
+    .plan li{font-size:14.5px;padding:11px 12px;}
+    .reveal h1{margin-bottom:12px;}
+    .signoff{font-size:24px;margin-top:15px;}
+  }
+
+  /* ——— экран с деталями ——— */
+  .reveal{display:none;}
+  .reveal h1{margin-bottom:18px;}
+  .plan{
+    list-style:none;text-align:left;margin:6px auto 0;max-width:380px;
+    display:flex;flex-direction:column;gap:13px;
+  }
+  .plan li{
+    display:flex;gap:12px;align-items:flex-start;
+    font-size:15.5px;line-height:1.5;color:#37472f;
+    background:rgba(124,185,138,.14);
+    border-radius:14px;padding:12px 14px;
+  }
+  .plan li b{color:var(--green-deep);}
+  .plan .emo{font-size:20px;flex:0 0 auto;line-height:1.3;}
+  .signoff{
+    font-family:'Caveat',cursive;font-size:27px;color:var(--green-dark);
+    margin-top:22px;line-height:1.2;
+  }
+  .reveal.show{display:block;animation:rise .8s cubic-bezier(.2,.8,.2,1) both;}
+  .stagger{opacity:0;transform:translateY(12px);}
+  .stagger.in{animation:pop .5s ease forwards;}
+  @keyframes pop{to{opacity:1;transform:none;}}
+
+  /* ——— летящие сердца ——— */
+  .heart{
+    position:fixed;bottom:-40px;z-index:9;pointer-events:none;
+    font-size:26px;will-change:transform,opacity;
+    animation:floatUp 2.6s ease-in forwards;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) scale(.4) rotate(0);opacity:0;}
+    12%{opacity:1;}
+    100%{transform:translateY(-112vh) scale(1.1) rotate(25deg);opacity:0;}
+  }
+
+  .footnote{font-size:12px;color:#7a8a7c;margin-top:18px;}
+
+  /* ——— оверлей «подумать»: переживающая обезьянка ——— */
+  .modal{
+    position:fixed;inset:0;z-index:50;
+    display:none;align-items:center;justify-content:center;
+    padding:20px;overflow-y:auto;
+    background:rgba(20,38,27,.62);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  }
+  .modal.show{display:flex;animation:fadein .25s ease;}
+  @keyframes fadein{from{opacity:0;}to{opacity:1;}}
+  .modal-card{
+    width:100%;max-width:340px;
+    background:#fff;border-radius:24px;
+    padding:24px 22px 20px;text-align:center;
+    box-shadow:0 30px 60px -18px rgba(0,0,0,.55);
+    animation:rise .4s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .monkey,.monkey-fallback{
+    width:160px;height:160px;border-radius:20px;
+    margin:0 auto 14px;display:block;background:#f0ede2;
+  }
+  .monkey{object-fit:cover;}
+  .monkey-fallback{
+    display:none;font-size:96px;line-height:160px;
+    animation:wiggle .6s ease-in-out infinite;
+  }
+  .modal-title{
+    font-family:'Caveat',cursive;font-size:31px;color:var(--green-deep);
+    line-height:1.05;margin-bottom:8px;
+  }
+  .modal-text{font-size:14.5px;line-height:1.55;color:#3c4c3e;margin-bottom:16px;}
+  .modal-card .btn-yes{width:100%;}
+  .modal-close{
+    display:block;width:100%;margin-top:11px;
+    background:none;border:none;cursor:pointer;
+    font-family:'Manrope',sans-serif;font-size:13px;color:#9aa89c;
+    text-decoration:underline;
+  }
+</style>
+</head>
+<body>
+
+<div class="scene" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="mist"></div>
+  <!-- дальний ряд деревьев -->
+  <svg class="trees back" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice">
+    <g fill="#7cb98a">
+      <polygon points="120,360 60,150 180,360"/>
+      <polygon points="320,360 270,120 370,360"/>
+      <polygon points="540,360 500,170 580,360"/>
+      <polygon points="760,360 710,110 810,360"/>
+      <polygon points="980,360 940,160 1020,360"/>
+      <polygon points="1120,360 1080,140 1160,360"/>
+    </g>
+  </svg>
+  <!-- ближний ряд деревьев -->
+  <svg class="trees" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice">
+    <g fill="#2f5d3f">
+      <polygon points="90,360 10,90 170,360"/>
+      <polygon points="90,360 30,170 150,360"/>
+      <polygon points="330,360 250,60 410,360"/>
+      <polygon points="330,360 270,150 390,360"/>
+      <polygon points="600,360 520,100 680,360"/>
+      <polygon points="600,360 540,200 660,360"/>
+      <polygon points="870,360 790,70 950,360"/>
+      <polygon points="870,360 810,170 930,360"/>
+      <polygon points="1110,360 1030,110 1190,360"/>
+      <polygon points="1110,360 1050,210 1170,360"/>
+    </g>
+    <rect x="0" y="320" width="1200" height="40" fill="#1f3d2b"/>
+  </svg>
+</div>
+
+<div class="wrap">
+  <!-- ЭКРАН 1 — приглашение -->
+  <div class="card" id="invite">
+    <span class="badge">🌿 У нас годовщина</span>
+    <h1>Любимая,<br/>у меня есть план…</h1>
+    <p class="lead">
+      Скоро — <span class="hl">наша дата</span>. И я не хочу провести её дома.
+      Зову тебя на <span class="hl">маленькое приключение</span> — только мы вдвоём,
+      утро и кое-что, чего ты ещё не пробовала. ✨
+    </p>
+    <p class="lead">
+      Будь полностью готова к&nbsp;<span class="hl">11:00</span> — выезжаем сразу,
+      дорога займёт около часа. Оденься удобно и&nbsp;попроще —
+      без&nbsp;нарядов и&nbsp;каблуков 😉
+    </p>
+    <p class="hint">Остальное — пусть будет сюрпризом…</p>
+    <p class="q">Ну что, ты со мной?</p>
+    <div class="btns">
+      <button class="btn btn-yes" id="yes">Да, конечно 💚</button>
+      <button class="btn btn-think" id="think">Мне надо подумать 🤔</button>
+      <button class="btn btn-no" id="no">Нет</button>
+    </div>
+
+    <div class="dog-zone">
+      <div class="dog-bubble" id="dogBubble">Выбирай «Да» — я уже виляю хвостиком 🐾</div>
+      <img class="dog" id="dog" src="assets/dog.png" alt="наша собачка" />
+    </div>
+
+    <p class="footnote">подсказка: одна кнопка тут честнее другой 🙂</p>
+  </div>
+
+  <!-- ЭКРАН 2 — детали -->
+  <div class="card reveal" id="done">
+    <h1>Уии, я знал! 💚🌿</h1>
+    <p class="lead stagger" style="margin-bottom:18px;">
+      Тогда запоминай — вот наш план на годовщину:
+    </p>
+    <ul class="plan">
+      <li class="stagger"><span class="emo">⏰</span><span>Будь <b>полностью готова к 11:00</b> — одетая, собранная, в&nbsp;хорошем настроении.</span></li>
+      <li class="stagger"><span class="emo">🚗</span><span>В&nbsp;<b>11:00 выезжаем</b> — дорога примерно час, к&nbsp;12:00 будем на&nbsp;месте.</span></li>
+      <li class="stagger"><span class="emo">⏳</span><span>Само приключение — около&nbsp;<b>2 часов</b>: как раз чтобы всё прочувствовать, но&nbsp;не&nbsp;устать.</span></li>
+      <li class="stagger"><span class="emo">👟</span><span>Оденься <b>удобно и попроще</b> — без&nbsp;нарядов и&nbsp;каблуков, и&nbsp;так, чтобы не&nbsp;жалко немного запачкать.</span></li>
+      <li class="stagger"><span class="emo">🤫</span><span>А&nbsp;что за сюрприз — <b>не скажу</b>. Узнаешь, когда приедем на&nbsp;место 😉</span></li>
+    </ul>
+    <p class="signoff stagger">Я тебя очень люблю.<br/>С годовщиной нас 💚</p>
+  </div>
+</div>
+
+<!-- ОВЕРЛЕЙ: «подумать» — переживающая обезьянка -->
+<div class="modal" id="thinkModal" aria-hidden="true">
+  <div class="modal-card">
+    <video class="monkey" id="monkey" loop muted playsinline autoplay>
+      <source src="assets/sticker.webm" type="video/webm" />
+    </video>
+    <div class="monkey-fallback" id="monkeyFallback">🙈</div>
+    <h2 class="modal-title">Эй, тут кое-кто переживает!</h2>
+    <p class="modal-text">
+      Ээээ… ничё не пон 🙈 а ну бистра передумай!<br/>
+      мне аж стращна стало 😰 жми «Да», ну пжпжпж —
+      я тут весь нервничаю
+    </p>
+    <button class="btn btn-yes" id="modalYes">Ладно, выбираю «Да» 💚</button>
+    <button class="modal-close" id="modalClose">я ещё капельку подумаю…</button>
+  </div>
+</div>
+
+<script>
+  /* ——— падающие листья ——— */
+  var leaves = ['🍃','🌿','🍂'];
+  function spawnLeaf(){
+    var l = document.createElement('div');
+    l.className = 'leaf';
+    l.textContent = leaves[(Math.random()*leaves.length)|0];
+    l.style.left = (Math.random()*100) + 'vw';
+    l.style.fontSize = (16 + Math.random()*16) + 'px';
+    var dur = 7 + Math.random()*7;
+    l.style.animationDuration = dur + 's';
+    document.body.appendChild(l);
+    setTimeout(function(){ l.remove(); }, dur*1000 + 200);
+  }
+  for (var i=0;i<6;i++) setTimeout(spawnLeaf, i*900);
+  setInterval(spawnLeaf, 1700);
+
+  /* ——— собачка-уговорщик ——— */
+  var dog = document.getElementById('dog');
+  var dogBubble = document.getElementById('dogBubble');
+  var begs = [
+    'Не надо «Нет»… 🥺','Ну пожалуйста 🐾','Скажи «Да» 💚',
+    'Я тоже хочу с вами! 🥺','Мы так ждали этот день 🐾','Гав-гав, выбирай «Да» 🐶'
+  ];
+  function dogBeg(){
+    dogBubble.textContent = begs[(Math.random()*begs.length)|0];
+    dog.classList.remove('beg'); void dog.offsetWidth; dog.classList.add('beg');
+    dogBubble.classList.add('pulse');
+    setTimeout(function(){ dogBubble.classList.remove('pulse'); }, 240);
+  }
+
+  /* ——— кнопка «Нет»: собачка её «съедает» ——— */
+  var no = document.getElementById('no');
+  var noTaps = 0;
+  var threats = [
+    'Выбирай «Да»… или я тебя съем! 🐶',
+    'Это было последнее предупреждение 😤🐶'
+  ];
+  var noLabels = ['Всё равно нет', 'Ну точно нет'];
+  no.addEventListener('click', function(){
+    noTaps++;
+    if (noTaps <= 2){
+      dogBubble.textContent = threats[noTaps-1];
+      dogBubble.classList.add('pulse');
+      setTimeout(function(){ dogBubble.classList.remove('pulse'); }, 240);
+      dog.classList.remove('beg'); void dog.offsetWidth; dog.classList.add('beg');
+      no.textContent = noLabels[noTaps-1];
+    } else {
+      no.classList.add('eaten');
+      dogBubble.textContent = 'Ам-ням! 😋 Съела кнопку «Нет» — теперь только «Да» 💚';
+      dog.classList.remove('beg'); void dog.offsetWidth; dog.classList.add('happy');
+      setTimeout(function(){ no.style.display = 'none'; }, 650);
+    }
+  });
+
+  /* ——— сердца + переход к деталям ——— */
+  var emo = ['💚','💛','🤍','🌿','💕'];
+  function burstHearts(){
+    for (var i=0;i<34;i++){
+      (function(k){
+        setTimeout(function(){
+          var hrt = document.createElement('div');
+          hrt.className = 'heart';
+          hrt.textContent = emo[(Math.random()*emo.length)|0];
+          hrt.style.left = (Math.random()*100) + 'vw';
+          hrt.style.fontSize = (20 + Math.random()*26) + 'px';
+          hrt.style.animationDuration = (2.2 + Math.random()*1.6) + 's';
+          document.body.appendChild(hrt);
+          setTimeout(function(){ hrt.remove(); }, 4200);
+        }, k*55);
+      })(i);
+    }
+  }
+
+  /* ——— сказать «Да» → переход к деталям ——— */
+  function sayYes(){
+    burstHearts();
+    dogBubble.textContent = 'Урааа! Идём гулять все вместе! 🐾🎉';
+    dog.classList.remove('beg'); void dog.offsetWidth; dog.classList.add('happy');
+    var invite = document.getElementById('invite');
+    invite.style.transition = 'opacity .6s ease, transform .6s ease';
+    invite.style.opacity = 0;
+    invite.style.transform = 'translateY(-16px) scale(.97)';
+    no.style.display = 'none';
+    setTimeout(function(){
+      invite.style.display = 'none';
+      var done = document.getElementById('done');
+      done.classList.add('show');
+      var items = done.querySelectorAll('.stagger');
+      items.forEach(function(el,idx){
+        setTimeout(function(){ el.classList.add('in'); }, 280 + idx*220);
+      });
+    }, 620);
+  }
+  document.getElementById('yes').addEventListener('click', sayYes);
+
+  /* ——— кнопка «Мне надо подумать»: переживающая обезьянка ——— */
+  var thinkModal = document.getElementById('thinkModal');
+  var monkey = document.getElementById('monkey');
+  var monkeyFallback = document.getElementById('monkeyFallback');
+  function showMonkeyFallback(){
+    monkey.style.display = 'none';
+    monkeyFallback.style.display = 'block';
+  }
+  monkey.addEventListener('error', showMonkeyFallback, true);
+  function openThink(){
+    thinkModal.classList.add('show');
+    thinkModal.setAttribute('aria-hidden', 'false');
+    dogBubble.textContent = 'Ну во-о-от, опять думаешь… 🐶';
+    var p = monkey.play();
+    if (p && p.catch) p.catch(function(){});
+    setTimeout(function(){
+      if (!monkey.videoWidth) showMonkeyFallback();
+    }, 1100);
+  }
+  function closeThink(){
+    thinkModal.classList.remove('show');
+    thinkModal.setAttribute('aria-hidden', 'true');
+  }
+  document.getElementById('think').addEventListener('click', openThink);
+  document.getElementById('modalClose').addEventListener('click', closeThink);
+  thinkModal.addEventListener('click', function(e){
+    if (e.target === thinkModal) closeThink();
+  });
+  document.getElementById('modalYes').addEventListener('click', function(){
+    closeThink();
+    sayYes();
+  });
+</script>
+</body>
+</html>
